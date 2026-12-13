@@ -1,0 +1,86 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-parchment text-ink antialiased;
+    margin: 0;
+    font-family: "Noto Serif Bengali", "Noto Sans Bengali", serif;
+    overflow-x: hidden;
+  }
+  #app {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Hide scrollbar for clean portrait look but keep function */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  .section {
+    @apply min-h-[100svh] w-full flex flex-col items-center justify-center relative py-12 px-4;
+  }
+  .card-bg {
+    @apply bg-[#fbf7ee]/90 backdrop-blur-sm rounded-[30px] shadow-[0_20px_60px_rgba(122,31,43,0.12)] border border-[#efe5d2]/60;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 rounded-full bg-burgundy text-white font-hind font-semibold text-sm tracking-wide shadow-[0_10px_24px_rgba(122,31,43,0.25)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_16px_32px_rgba(122,31,43,0.35)] active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-8 py-4 rounded-full border-2 border-burgundy text-burgundy font-hind font-semibold text-sm tracking-wide transition-all duration-300 hover:bg-burgundy hover:text-white active:scale-[0.98];
+  }
+  .section-label {
+    @apply text-burgundy font-hind font-semibold text-xs tracking-[0.3em] uppercase mb-2;
+  }
+  .bengali-serif {
+    font-family: "Noto Serif Bengali", serif;
+  }
+  .bengali-sans {
+    font-family: "Noto Sans Bengali", sans-serif;
+  }
+  .hind {
+    font-family: "Hind Siliguri", sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* GSAP enter-from classes */
+.enter {
+  opacity: 0;
+}
+.enter-from-left {
+  opacity: 0;
+  transform: translatex(-60px);
+}
+.enter-from-right {
+  opacity: 0;
+  transform: translatex(60px);
+}
+.enter-from-bottom {
+  opacity: 0;
+  transform: translatey(40px);
+}
+.enter-fade {
+  opacity: 0;
+  transform: scale(0.95);
+}
